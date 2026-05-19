@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0,
+maximum-scale=1.0,
+user-scalable=no">
+
+<title>DONE UNLOADING</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+
+  -webkit-user-select:none;
+  -ms-user-select:none;
+  user-select:none;
+
+  -webkit-touch-callout:none;
+}
+
+body{
+  background:#0F1115;
+  padding:14px;
+  color:#D8FFD8;
+  touch-action:manipulation;
+}
+
+.container{
+  max-width:520px;
+  margin:auto;
+}
+
+.card{
+  background:#171A21;
+  border-radius:24px;
+  padding:18px;
+  border:1px solid #222831;
+
+  box-shadow:
+  0 0 20px rgba(0,255,120,0.08),
+  0 0 40px rgba(255,0,80,0.05);
+}
+
+.title{
+  text-align:center;
+  font-size:24px;
+  font-weight:900;
+  color:#00FF88;
+  letter-spacing:1px;
+}
+
+.sub{
+  text-align:center;
+  margin-top:6px;
+  margin-bottom:22px;
+  color:#8B949E;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.form-group{
+  margin-bottom:14px;
+}
+
+label{
+  display:block;
+  margin-bottom:7px;
+  font-size:11px;
+  font-weight:bold;
+  color:#9CFFA7;
+  letter-spacing:1px;
+}
+
+.input{
+  width:100%;
+  height:50px;
+  border:none;
+  border-radius:15px;
+  background:#11151C;
+  padding:0 14px;
+  font-size:13px;
+  color:#E8FFE8;
+  border:1px solid #2A313C;
+}
+
+.input:focus{
+  outline:none;
+  border:2px solid #00FF88;
+  background:#0F1319;
+}
+
+.upload-box{
+  border:2px dashed #2F3844;
+  border-radius:16px;
+  padding:16px;
+  background:#11151C;
+}
+
+.preview{
+  margin-top:12px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.preview img{
+  width:75px;
+  height:75px;
+  object-fit:cover;
+  border-radius:12px;
+  border:1px solid #2F3844;
+}
+
+.result{
+  margin-top:18px;
+  background:#11151C;
+  border-radius:16px;
+  padding:16px;
+  white-space:pre-line;
+  font-size:13px;
+  line-height:1.5;
+  text-transform:uppercase;
+  border:1px solid #2A313C;
+  color:#D8FFD8;
+}
+
+.btn{
+  width:100%;
+  height:54px;
+  border:none;
+  border-radius:16px;
+
+  background:linear-gradient(
+  135deg,
+  #00FF88,
+  #00CC6A
+  );
+
+  color:#000;
+  font-size:14px;
+  font-weight:900;
+  cursor:pointer;
+  letter-spacing:1px;
+  margin-top:10px;
+}
+
+.footer{
+  text-align:center;
+  margin-top:20px;
+  color:#7E8793;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <div class="title">
+      DONE UNLOADING
+    </div>
+
+    <div class="sub">
+      FAST REPORT INPUT
+    </div>
+
+    <!-- WAKTU -->
+    <div class="form-group">
+
+      <label>WAKTU SELESAI</label>
+
+      <input type="datetime-local"
+             class="input"
+             id="waktu">
+
+    </div>
+
+    <!-- FOTO -->
+    <div class="form-group">
+
+      <label>UPLOAD FOTO</label>
+
+      <div class="upload-box">
+
+        <input type="file"
+               id="foto"
+               multiple
+               accept="image/*">
+
+        <div class="preview"
+             id="preview"></div>
+
+      </div>
+
+    </div>
+
+    <!-- HASIL -->
+    <div class="result"
+         id="hasil"></div>
+
+    <!-- BUTTON -->
+    <button class="btn"
+            onclick="kirimWA()">
+
+      KIRIM KE WHATSAPP
+
+    </button>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      ©2026 ZULFAHMI AFNULA. ALL RIGHTS RESERVED.
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* ================= BLOK COPY PASTE ================= */
+
+document.addEventListener(
+'copy',
+e => e.preventDefault()
+);
+
+document.addEventListener(
+'cut',
+e => e.preventDefault()
+);
+
+document.addEventListener(
+'paste',
+e => e.preventDefault()
+);
+
+document.addEventListener(
+'contextmenu',
+e => e.preventDefault()
+);
+
+/* ================= FOTO ================= */
+
+const foto =
+document.getElementById('foto');
+
+const preview =
+document.getElementById('preview');
+
+let filesDipilih = [];
+
+foto.addEventListener('change',function(){
+
+  filesDipilih=[...this.files];
+
+  preview.innerHTML='';
+
+  filesDipilih.forEach(file => {
+
+    const reader =
+    new FileReader();
+
+    reader.onload=function(e){
+
+      const img =
+      document.createElement('img');
+
+      img.src=e.target.result;
+
+      preview.appendChild(img);
+
+    }
+
+    reader.readAsDataURL(file);
+
+  });
+
+});
+
+/* ================= FORMAT TANGGAL ================= */
+
+function formatTanggal(value){
+
+  if(!value) return '';
+
+  const date =
+  new Date(value);
+
+  const dd =
+  String(date.getDate())
+  .padStart(2,'0');
+
+  const mm =
+  String(date.getMonth()+1)
+  .padStart(2,'0');
+
+  const yyyy =
+  date.getFullYear();
+
+  const hh =
+  String(date.getHours())
+  .padStart(2,'0');
+
+  const min =
+  String(date.getMinutes())
+  .padStart(2,'0');
+
+  return `${dd}-${mm}-${yyyy} ${hh}:${min}`;
+
+}
+
+/* ================= PREVIEW ================= */
+
+const waktu =
+document.getElementById('waktu');
+
+waktu.addEventListener('input',updatePreview);
+
+function updatePreview(){
+
+  const hasil =
+`DONE UNLOADING : ${formatTanggal(waktu.value)}`;
+
+  document.getElementById('hasil')
+  .innerText = hasil;
+
+}
+
+updatePreview();
+
+/* ================= KIRIM WA ================= */
+
+async function kirimWA(){
+
+  const text =
+  document.getElementById('hasil')
+  .innerText;
+
+  if(filesDipilih.length > 0){
+
+    if(navigator.share){
+
+      try{
+
+        await navigator.share({
+
+          text:text,
+          files:filesDipilih
+
+        });
+
+      }catch(err){
+
+        alert('GAGAL KIRIM');
+
+      }
+
+    }else{
+
+      alert(
+      'BROWSER TIDAK SUPPORT KIRIM GAMBAR'
+      );
+
+    }
+
+  }else{
+
+    const url =
+`https://wa.me/?text=${encodeURIComponent(text)}`;
+
+    window.open(url,'_blank');
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
